@@ -1,20 +1,30 @@
 :root {
-  --bg: #07080d;
-  --surface: rgba(16, 19, 28, 0.78);
-  --surface-solid: #10131c;
-  --border: rgba(255, 255, 255, 0.09);
+  --bg: #0b0912;
+  --surface: rgba(18, 19, 27, 0.88);
+  --surface-input: rgba(11, 12, 18, 0.85);
+  --border: rgba(255, 255, 255, 0.085);
   --border-strong: rgba(255, 255, 255, 0.16);
-  --text: #f4f6fb;
-  --text-muted: #98a2b3;
-  --text-subtle: #667085;
-  --accent: #6366f1;
-  --accent-2: #22d3ee;
+  --text: #f7f7fb;
+  --text-muted: #a6aab8;
+  --text-subtle: #6e7282;
+
+  /* Palette officielle VidTry */
+  --vt-red: #ff3b30;
+  --vt-rose: #ff2266;
+  --vt-coral: #ff5252;
+  --vt-peach: #ff8c5a;
+  --vt-gold: #ffc048;
+  --vt-grad-btn: linear-gradient(92deg, #ff3b30 0%, #ff2a5f 52%, #ff146c 100%);
+  --vt-grad-text: linear-gradient(92deg, #ff4757 0%, #ff7f50 52%, #ffc048 100%);
+
   --accent-ok: #34d399;
-  --danger: #f87171;
-  --radius-lg: 20px;
-  --radius-md: 12px;
-  --radius-sm: 9px;
-  --shadow-card: 0 28px 80px -24px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  --danger: #ff6b6b;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 11px;
+  --shadow-card:
+    0 28px 80px -22px rgba(0, 0, 0, 0.82),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -31,7 +41,7 @@ body {
   min-height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -41,47 +51,57 @@ body {
   position: relative;
 }
 
-/* Fond ambiant subtil */
+/* Fond ambiant sombre prune / cramoisi fidèle à vidtry.workers.dev */
 .ambient-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(120, 24, 62, 0.42) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 60% at 15% 42%, rgba(62, 22, 86, 0.45) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 50% at 88% 36%, rgba(138, 34, 48, 0.25) 0%, transparent 62%),
+    linear-gradient(180deg, #130b1a 0%, #0d0b14 55%, #09080f 100%);
 }
 
 .glow {
   position: absolute;
   border-radius: 50%;
   filter: blur(110px);
-  opacity: 0.32;
 }
 
 .glow-1 {
-  width: 560px;
-  height: 560px;
-  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
-  top: -180px;
-  left: -120px;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(255, 59, 48, 0.22) 0%, transparent 72%);
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .glow-2 {
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(circle, #0ea5e9 0%, transparent 70%);
-  bottom: -200px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(138, 43, 226, 0.16) 0%, transparent 72%);
+  bottom: -140px;
+  left: -120px;
+}
+
+.glow-3 {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(255, 140, 90, 0.14) 0%, transparent 72%);
+  bottom: -120px;
   right: -120px;
 }
 
-.grid-overlay {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 35%, transparent 100%);
+/* Texte en dégradé VidTry (corail → pêche → or) */
+.gradient-text {
+  background: var(--vt-grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Gestion des vues */
@@ -92,7 +112,7 @@ body {
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: 32px 18px;
+  padding: 28px 16px;
 }
 
 .view[hidden] {
@@ -101,12 +121,12 @@ body {
 
 .auth-shell {
   width: 100%;
-  max-width: 432px;
+  max-width: 438px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
-  animation: fadeSlideUp 0.6s var(--ease-out) both;
+  gap: 16px;
+  animation: fadeSlideUp 0.55s var(--ease-out) both;
 }
 
 @keyframes fadeSlideUp {
@@ -120,7 +140,7 @@ body {
   }
 }
 
-/* Marque CTRL */
+/* Marque VidTry */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -129,34 +149,52 @@ body {
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #6366f1 0%, #22d3ee 100%);
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--vt-grad-btn);
+  color: #fff;
   display: grid;
   place-items: center;
-  box-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.65);
-}
-
-.brand-mark span {
-  width: 13px;
-  height: 13px;
-  border-radius: 4px;
-  background: #07080d;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 24px -6px rgba(255, 42, 95, 0.65);
 }
 
 .brand-name {
-  font-size: 1.15rem;
+  font-size: 1.42rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: -0.025em;
   color: var(--text);
+}
+
+/* Pill supérieure fidèle à la capture */
+.trust-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(255, 59, 80, 0.085);
+  border: 1px solid rgba(255, 92, 102, 0.28);
+  color: #ff9d7a;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.3;
+  max-width: 100%;
+}
+
+.trust-pill svg {
+  flex-shrink: 0;
+  color: #ff6b6b;
 }
 
 /* Carte principale */
 .auth-card {
   width: 100%;
-  padding: 32px 28px 26px;
+  padding: 28px 24px 22px;
   border-radius: var(--radius-lg);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -167,21 +205,22 @@ body {
 
 .auth-header {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .auth-header h1 {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: 1.55rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
 }
 
 .auth-header p {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.89rem;
   color: var(--text-muted);
-  line-height: 1.45;
+  line-height: 1.48;
 }
 
 /* Boutons */
@@ -193,22 +232,22 @@ body {
 .btn {
   position: relative;
   width: 100%;
-  height: 46px;
+  height: 48px;
   border-radius: var(--radius-md);
   border: 1px solid transparent;
   font: inherit;
   font-size: 0.93rem;
-  font-weight: 600;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   cursor: pointer;
-  transition: transform 0.16s var(--ease-out), background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  transition: transform 0.16s var(--ease-out), background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease, filter 0.18s ease;
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--accent-2);
+  outline: 2px solid var(--vt-gold);
   outline-offset: 2px;
 }
 
@@ -225,11 +264,12 @@ body {
   background: rgba(255, 255, 255, 0.045);
   border-color: var(--border);
   color: var(--text);
+  font-weight: 600;
 }
 
 .btn-oauth:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.085);
-  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 110, 95, 0.35);
 }
 
 .btn-icon {
@@ -238,23 +278,24 @@ body {
   justify-content: center;
 }
 
+/* Bouton principal identique au bouton "Analyser" de VidTry */
 .btn-primary {
-  margin-top: 8px;
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #0284c7 100%);
+  margin-top: 6px;
+  background: var(--vt-grad-btn);
   color: #fff;
-  box-shadow: 0 12px 28px -10px rgba(99, 102, 241, 0.75);
+  box-shadow: 0 12px 30px -8px rgba(255, 36, 92, 0.62);
 }
 
 .btn-primary:hover:not(:disabled) {
-  filter: brightness(1.08);
-  box-shadow: 0 16px 32px -10px rgba(99, 102, 241, 0.85);
+  filter: brightness(1.07);
+  box-shadow: 0 16px 36px -8px rgba(255, 36, 92, 0.74);
 }
 
 /* Spinner interne */
 .spinner {
   display: none;
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.28);
   border-top-color: #fff;
@@ -282,9 +323,9 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 22px 0 18px;
-  font-size: 0.78rem;
-  font-weight: 500;
+  margin: 20px 0 16px;
+  font-size: 0.74rem;
+  font-weight: 600;
   color: var(--text-subtle);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -305,9 +346,9 @@ body {
   grid-template-columns: 1fr 1fr;
   padding: 4px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(8, 9, 14, 0.65);
   border: 1px solid var(--border);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .tab {
@@ -318,19 +359,19 @@ body {
   background: transparent;
   color: var(--text-muted);
   font: inherit;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
   cursor: pointer;
   transition: color 0.22s ease;
 }
 
 .tab.active {
-  color: var(--text);
+  color: #fff;
 }
 
 .tab:focus-visible {
-  outline: 2px solid var(--accent-2);
+  outline: 2px solid var(--vt-gold);
   outline-offset: -2px;
 }
 
@@ -340,9 +381,9 @@ body {
   left: 4px;
   width: calc(50% - 4px);
   height: calc(100% - 8px);
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(255, 59, 48, 0.26), rgba(255, 34, 102, 0.26));
+  border: 1px solid rgba(255, 92, 102, 0.36);
   transition: transform 0.28s var(--ease-out);
   pointer-events: none;
 }
@@ -355,7 +396,7 @@ body {
 form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
 }
 
 .field-group {
@@ -365,21 +406,21 @@ form {
 }
 
 .field-group label {
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: #d0d5dd;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #d6d9e4;
 }
 
 .field-group input {
   width: 100%;
-  height: 44px;
+  height: 46px;
   padding: 0 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  background: rgba(7, 8, 13, 0.65);
+  background: var(--surface-input);
   color: var(--text);
   font: inherit;
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
@@ -393,9 +434,9 @@ form {
 
 .field-group input:focus {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
-  background: rgba(7, 8, 13, 0.85);
+  border-color: rgba(255, 71, 87, 0.72);
+  box-shadow: 0 0 0 3px rgba(255, 59, 80, 0.18);
+  background: rgba(11, 12, 18, 0.96);
 }
 
 /* Champs pliables (inscription) */
@@ -403,7 +444,7 @@ form {
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  margin-top: -14px;
+  margin-top: -13px;
   pointer-events: none;
   transition: max-height 0.28s var(--ease-out), opacity 0.22s ease, margin-top 0.28s var(--ease-out);
 }
@@ -493,7 +534,7 @@ form {
 .form-feedback {
   margin: 0;
   min-height: 0;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   line-height: 1.4;
   color: var(--danger);
 }
@@ -508,9 +549,9 @@ form {
 
 /* Pied de carte */
 .auth-footer {
-  margin-top: 20px;
+  margin-top: 18px;
   text-align: center;
-  font-size: 0.87rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
 }
 
@@ -523,27 +564,53 @@ form {
   background: none;
   padding: 0 2px;
   font: inherit;
-  font-weight: 600;
-  color: #a5b4fc;
+  font-weight: 700;
+  color: #ff8c66;
   cursor: pointer;
   transition: color 0.16s ease;
 }
 
 .link-btn:hover {
-  color: #fff;
+  color: #ffc048;
   text-decoration: underline;
+}
+
+/* Bandeau plateformes VidTry en bas de la carte */
+.platforms-strip {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+}
+
+.platform-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #c7cbd6;
+  white-space: nowrap;
+}
+
+.platform-all {
+  color: #ff5c6c;
 }
 
 .demo-note {
   margin: 0;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--text-subtle);
   text-align: center;
   max-width: 380px;
 }
 
 /* ===================================================
-   VUE 2 : JUSTE UN GROS OKAY ANIMÉ
+   VUE 2 : JUSTE UN GROS OKAY ANIMÉ (PALETTE VIDTRY)
    =================================================== */
 .view-okay {
   position: fixed;
@@ -551,7 +618,7 @@ form {
   z-index: 10;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 50%, rgba(52, 211, 153, 0.16) 0%, rgba(34, 211, 238, 0.08) 28%, rgba(7, 8, 13, 0.96) 68%),
+    radial-gradient(circle at 50% 48%, rgba(255, 59, 68, 0.22) 0%, rgba(255, 140, 90, 0.1) 26%, rgba(44, 15, 56, 0.42) 52%, rgba(9, 8, 15, 0.98) 78%),
     var(--bg);
 }
 
@@ -577,12 +644,12 @@ form {
 .okay-check-ring svg {
   display: block;
   overflow: visible;
-  filter: drop-shadow(0 0 24px rgba(52, 211, 153, 0.55));
+  filter: drop-shadow(0 0 26px rgba(255, 65, 85, 0.58));
 }
 
 .ring-circle {
-  fill: rgba(52, 211, 153, 0.08);
-  stroke: #34d399;
+  fill: rgba(255, 59, 68, 0.1);
+  stroke: url(#vidtryRingGrad);
   stroke-width: 3.5;
   stroke-dasharray: 220;
   stroke-dashoffset: 220;
@@ -592,7 +659,7 @@ form {
 
 .ring-check {
   fill: none;
-  stroke: #ecfdf5;
+  stroke: #fff7ed;
   stroke-width: 4.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -628,7 +695,7 @@ form {
 .okay-word {
   margin: 0;
   font-size: clamp(4.8rem, 20vw, 15.5rem);
-  font-weight: 900;
+  font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.045em;
   display: inline-flex;
@@ -639,12 +706,12 @@ form {
   display: inline-block;
   opacity: 0;
   transform: translateY(48px) scale(0.55) rotate(-6deg);
-  background: linear-gradient(125deg, #ecfdf5 0%, #34d399 35%, #22d3ee 68%, #a5b4fc 100%);
+  background: linear-gradient(125deg, #ffffff 0%, #ff4757 34%, #ff8c5a 66%, #ffc048 100%);
   background-size: 220% 220%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 14px 40px rgba(52, 211, 153, 0.35));
+  filter: drop-shadow(0 14px 40px rgba(255, 59, 68, 0.38));
 }
 
 .view-okay.animate .okay-word span {
@@ -672,11 +739,11 @@ form {
 @keyframes okayFloat {
   0%, 100% {
     transform: translateY(0) scale(1);
-    filter: drop-shadow(0 14px 40px rgba(52, 211, 153, 0.35));
+    filter: drop-shadow(0 14px 40px rgba(255, 59, 68, 0.38));
   }
   50% {
     transform: translateY(-12px) scale(1.03);
-    filter: drop-shadow(0 24px 58px rgba(34, 211, 238, 0.5));
+    filter: drop-shadow(0 24px 58px rgba(255, 140, 90, 0.52));
   }
 }
 
@@ -696,14 +763,14 @@ form {
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.6);
   font: inherit;
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.04em;
-  padding: 7px 16px;
+  padding: 7px 18px;
   border-radius: 999px;
   cursor: pointer;
   backdrop-filter: blur(10px);
@@ -719,15 +786,24 @@ form {
 
 .logout-ghost:hover {
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 92, 102, 0.5);
+  background: rgba(255, 59, 68, 0.14);
 }
 
 /* Responsive mobile */
 @media (max-width: 480px) {
   .auth-card {
-    padding: 26px 20px 22px;
-    border-radius: 16px;
+    padding: 24px 18px 18px;
+    border-radius: 18px;
+  }
+
+  .auth-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .trust-pill {
+    font-size: 0.61rem;
+    padding: 6px 12px;
   }
 
   .okay-word {

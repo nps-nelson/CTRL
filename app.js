@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  const STORAGE_USERS_KEY = 'ctrl_demo_users_v1';
-  const STORAGE_SESSION_KEY = 'ctrl_demo_session_v1';
+  const STORAGE_USERS_KEY = 'vidtry_ctrl_users_v1';
+  const STORAGE_SESSION_KEY = 'vidtry_ctrl_session_v1';
 
   const authView = document.getElementById('auth-view');
   const okayView = document.getElementById('okay-view');
@@ -57,7 +57,7 @@
 
   async function hashPassword(plain) {
     if (window.crypto && window.crypto.subtle) {
-      const data = new TextEncoder().encode(`ctrl::${plain}`);
+      const data = new TextEncoder().encode(`vidtry::${plain}`);
       const buf = await window.crypto.subtle.digest('SHA-256', data);
       return Array.from(new Uint8Array(buf))
         .map((b) => b.toString(16).padStart(2, '0'))
@@ -106,14 +106,14 @@
     strengthWrap.hidden = !isSignup || inputPassword.value.length === 0;
 
     if (isSignup) {
-      authTitle.textContent = 'Créer un compte';
-      authSubtitle.textContent = 'Rejoignez CTRL en quelques secondes.';
+      authTitle.innerHTML = 'Rejoindre <span class="gradient-text">VidTry</span>';
+      authSubtitle.textContent = 'Créez votre compte gratuit en quelques secondes.';
       submitLabel.textContent = 'Créer mon compte';
       switchPrompt.innerHTML =
         'Déjà un compte ? <button type="button" class="link-btn" id="switch-mode-btn">Se connecter</button>';
     } else {
-      authTitle.textContent = 'Bon retour';
-      authSubtitle.textContent = 'Connectez-vous pour accéder à votre espace CTRL.';
+      authTitle.innerHTML = 'Connectez-vous à <span class="gradient-text">VidTry</span>';
+      authSubtitle.textContent = 'Accédez à vos téléchargements HD & MP3 et à votre historique.';
       submitLabel.textContent = 'Se connecter';
       switchPrompt.innerHTML =
         'Pas encore de compte ? <button type="button" class="link-btn" id="switch-mode-btn">Créer un compte</button>';
@@ -162,7 +162,7 @@
     if (/[^A-Za-z0-9]/.test(value)) score++;
 
     let pct = '25%';
-    let color = '#f87171';
+    let color = '#ff5252';
     let label = 'Faible';
 
     if (score >= 4) {
@@ -171,11 +171,11 @@
       label = 'Robuste';
     } else if (score === 3) {
       pct = '70%';
-      color = '#22d3ee';
+      color = '#ffc048';
       label = 'Correct';
     } else if (score === 2) {
       pct = '45%';
-      color = '#fbbf24';
+      color = '#ff8c5a';
       label = 'Moyen';
     }
 
@@ -199,7 +199,7 @@
     okayView.classList.remove('animate');
     void okayView.offsetWidth; // Force reflow pour rejouer l'animation à chaque connexion
     okayView.classList.add('animate');
-    document.title = 'OKAY — CTRL';
+    document.title = 'OKAY — VidTry';
 
     launchBurst();
   }
@@ -223,7 +223,7 @@
     okayView.classList.remove('animate');
     okayView.hidden = true;
     authView.hidden = false;
-    document.title = 'CTRL — Connexion';
+    document.title = 'VidTry — Connexion';
     setLoading(null, false);
     [btnGoogle, btnGithub, submitBtn].forEach((b) => b.classList.remove('is-loading'));
     setFeedback('');
@@ -231,7 +231,7 @@
 
   btnLogout.addEventListener('click', returnToAuth);
 
-  /* ---------------- Particules légères d'entrée ---------------- */
+  /* ---------------- Particules aux couleurs VidTry ---------------- */
   function launchBurst() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
@@ -249,11 +249,11 @@
 
     const cx = width / 2;
     const cy = height / 2;
-    const palette = ['#34d399', '#22d3ee', '#a5b4fc', '#6366f1', '#ecfdf5'];
+    const palette = ['#ff3b30', '#ff2266', '#ff8c5a', '#ffc048', '#ffffff'];
 
-    const particles = Array.from({ length: 68 }, () => {
+    const particles = Array.from({ length: 72 }, () => {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 2.4 + Math.random() * 8.2;
+      const speed = 2.4 + Math.random() * 8.4;
       return {
         x: cx,
         y: cy,
@@ -374,7 +374,6 @@
       return;
     }
 
-    // Connexion : vérifie le compte s'il existe, sinon message clair
     const found = users.find((u) => u.email === email);
     if (found && found.hash !== hashed) {
       setLoading(submitBtn, false);
