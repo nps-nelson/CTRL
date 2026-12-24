@@ -5,9 +5,16 @@
   const STORAGE_SESSION_KEY = 'vidtry_ctrl_session_v2';
 
   const landingView = document.getElementById('landing-view');
+  const btnHeaderLogin = document.getElementById('btn-header-login');
   const btnHeaderStart = document.getElementById('btn-header-start');
-  const btnHeroStart = document.getElementById('btn-hero-start');
   const btnBackLanding = document.getElementById('btn-back-landing');
+
+  // Éléments du téléchargeur hero
+  const heroVideoUrl = document.getElementById('hero-video-url');
+  const btnAnalyzeVideo = document.getElementById('btn-analyze-video');
+  const downloadResultModal = document.getElementById('download-result-modal');
+  const dlResultUrlText = document.getElementById('dl-result-url-text');
+  const dlModalClose = document.getElementById('dl-modal-close');
 
   const authView = document.getElementById('auth-view');
   const okayView = document.getElementById('okay-view');
@@ -76,7 +83,7 @@
       landingView.hidden = false;
       landingView.classList.add('view-active');
     }
-    document.title = 'VidTry — Générateur Vidéo IA & Studio';
+    document.title = 'VidTry — Téléchargeur de Vidéos & Audio HD/4K';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -96,53 +103,64 @@
     }, 120);
   }
 
+  if (btnHeaderLogin) btnHeaderLogin.addEventListener('click', showAuthView);
   if (btnHeaderStart) btnHeaderStart.addEventListener('click', showAuthView);
-  if (btnHeroStart) btnHeroStart.addEventListener('click', showAuthView);
   if (btnBackLanding) btnBackLanding.addEventListener('click', showLandingView);
 
-  /* ---------------- Fallback visuel & effet 3D galerie ---------------- */
-  const fallbackPalettes = [
-    ['#ff3b30', '#ff2266', '#3b0f5c'],
-    ['#1e1b4b', '#ff2a5f', '#ffc048'],
-    ['#7e22ce', '#ff4757', '#ff8c5a'],
-    ['#0f172a', '#e11d48', '#f59e0b'],
-  ];
+  /* ---------------- Logique du Téléchargeur Vidéo ---------------- */
+  if (btnAnalyzeVideo && heroVideoUrl) {
+    btnAnalyzeVideo.addEventListener('click', async () => {
+      const url = heroVideoUrl.value.trim();
+      if (!url) {
+        heroVideoUrl.focus();
+        heroVideoUrl.classList.add('shake');
+        setTimeout(() => heroVideoUrl.classList.remove('shake'), 400);
+        return;
+      }
 
-  function createFallbackPoster(palette) {
-    const c = document.createElement('canvas');
-    c.width = 640;
-    c.height = 480;
-    const ctx = c.getContext('2d');
-    if (!ctx) return '';
-    const bg = ctx.createLinearGradient(0, 0, c.width, c.height);
-    bg.addColorStop(0, '#0b0912');
-    bg.addColorStop(0.5, palette[2]);
-    bg.addColorStop(1, '#120b1f');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, c.width, c.height);
-
-    [
-      { x: 180, y: 170, r: 220, col: palette[0] },
-      { x: 480, y: 310, r: 240, col: palette[1] },
-    ].forEach((orb) => {
-      const g = ctx.createRadialGradient(orb.x, orb.y, 12, orb.x, orb.y, orb.r);
-      g.addColorStop(0, orb.col);
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, c.width, c.height);
+      await runAuthLoadingSequence('download', 'Analyse du lien...', () => {
+        if (dlResultUrlText) {
+          dlResultUrlText.textContent = `Source : ${url.substring(0, 45)}${url.length > 45 ? '...' : ''}`;
+        }
+        if (downloadResultModal) {
+          downloadResultModal.hidden = false;
+          downloadResultModal.classList.add('is-active');
+        }
+      });
     });
-    return c.toDataURL('image/png');
+
+    heroVideoUrl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        btnAnalyzeVideo.click();
+      }
+    });
   }
 
-  document.querySelectorAll('.showcase-card img').forEach((img, index) => {
-    img.addEventListener('error', () => {
-      if (img.dataset.fallbackApplied) return;
-      img.dataset.fallbackApplied = '1';
-      const poster = createFallbackPoster(fallbackPalettes[index % fallbackPalettes.length]);
-      if (poster) img.src = poster;
+  if (dlModalClose && downloadResultModal) {
+    dlModalClose.addEventListener('click', () => {
+      downloadResultModal.classList.remove('is-active');
+      downloadResultModal.hidden = true;
+    });
+    downloadResultModal.addEventListener('click', (e) => {
+      if (e.target === downloadResultModal) {
+        downloadResultModal.classList.remove('is-active');
+        downloadResultModal.hidden = true;
+      }
+    });
+  }
+
+  document.querySelectorAll('.dl-trigger-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Téléchargement démarré avec succès ! (Simulation VidTry Downloader)');
+      if (downloadResultModal) {
+        downloadResultModal.classList.remove('is-active');
+        downloadResultModal.hidden = true;
+      }
     });
   });
 
+  /* ---------------- Effet 3D galerie ---------------- */
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('.showcase-card').forEach((card) => {
       card.addEventListener('mousemove', (e) => {
@@ -163,7 +181,7 @@
     feedback.classList.toggle('is-success', Boolean(isSuccess));
     if (message && !isSuccess) {
       authForm.classList.remove('shake');
-      void authForm.offsetWidth; // Force reflow pour rejouer l'animation
+      void authForm.offsetWidth;
       authForm.classList.add('shake');
     }
   }
@@ -231,20 +249,20 @@
     } else if (type === 'login') {
       loadingTitle.textContent = 'Connexion en cours';
     } else {
-      loadingTitle.textContent = customTitle || 'Connexion en cours';
+      loadingTitle.textContent = customTitle || 'Analyse en cours';
     }
 
     const steps = [
-      { progress: 25, subtitle: 'Initialisation de votre studio VidTry AI...' },
-      { progress: 60, subtitle: type === 'signup' ? 'Création du profil créateur...' : 'Vérification des identifiants...' },
-      { progress: 88, subtitle: 'Chargement du moteur de rendu 4K...' },
-      { progress: 100, subtitle: 'Accès autorisé.' }
+      { progress: 28, subtitle: 'Connexion aux serveurs de téléchargement...' },
+      { progress: 65, subtitle: type === 'signup' ? 'Création du profil créateur...' : 'Extraction des flux média HD & Audio...' },
+      { progress: 90, subtitle: 'Préparation des formats disponibles...' },
+      { progress: 100, subtitle: 'Opération réussie.' }
     ];
 
     for (const step of steps) {
       loadingProgressBar.style.width = `${step.progress}%`;
       loadingSubtitle.textContent = step.subtitle;
-      await new Promise((r) => setTimeout(r, 340));
+      await new Promise((r) => setTimeout(r, 320));
     }
 
     await new Promise((r) => setTimeout(r, 200));
@@ -285,14 +303,14 @@
 
     if (isSignup) {
       authTitle.innerHTML = 'Créer un compte <span class="gradient-text">VidTry</span>';
-      authSubtitle.textContent = 'Créez votre compte gratuit en quelques secondes.';
+      authSubtitle.textContent = 'Créez votre compte gratuit pour des téléchargements illimités.';
       submitLabel.textContent = 'Créer mon compte';
       switchPrompt.innerHTML =
         'Déjà un compte ? <button type="button" class="link-btn" id="switch-mode-btn">Se connecter</button>';
       updatePasswordStrength(inputPassword.value);
     } else {
       authTitle.innerHTML = 'Connectez-vous à <span class="gradient-text">VidTry</span>';
-      authSubtitle.textContent = 'Accédez à votre studio de génération vidéo IA et à vos créations.';
+      authSubtitle.textContent = 'Accédez à votre historique de téléchargement et au mode Turbo.';
       submitLabel.textContent = 'Se connecter';
       switchPrompt.innerHTML =
         'Pas encore de compte ? <button type="button" class="link-btn" id="switch-mode-btn">Créer un compte</button>';
@@ -458,7 +476,7 @@
       }
     }
 
-    const name = sessionInfo.name || (sessionInfo.provider ? `Créateur ${sessionInfo.provider}` : 'Créateur VidTry');
+    const name = sessionInfo.name || (sessionInfo.provider ? `Membre ${sessionInfo.provider}` : 'Membre VidTry');
     const email = sessionInfo.email || `${(sessionInfo.provider || 'compte').toLowerCase()}@vidtry.io`;
 
     userDisplayName.textContent = name;
