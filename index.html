@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0911" />
-  <meta name="description" content="VidTry — Connexion sécurisée à votre espace personnel (Google, GitHub ou e-mail)." />
-  <title>VidTry — Connexion</title>
+  <meta name="description" content="VidTry — Générateur vidéo IA et portail de connexion sécurisé." />
+  <title>VidTry — Générateur Vidéo IA &amp; Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,9 +18,114 @@
     <div class="glow glow-3"></div>
   </div>
 
+  <!-- VUE 0 : PAGE D'ACCUEIL / STUDIO IA (DÉMONSTRATION & MOTION DESIGN) -->
+  <div id="landing-view" class="view view-landing view-active" aria-label="Présentation VidTry IA">
+    <header class="landing-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </div>
+        <span class="brand-name">Vid<span class="gradient-text">Try</span></span>
+      </div>
+      <button type="button" class="btn btn-secondary btn-header-start" id="btn-header-start">
+        Start New &rarr;
+      </button>
+    </header>
+
+    <section class="hero-section">
+      <div class="hero-badge" aria-hidden="true">
+        <span class="sparkle-icon">✨</span> Nouvelle Génération Vidéo IA 2026
+      </div>
+      <h1 class="hero-title">
+        Donnez vie à vos idées avec <span class="gradient-text">VidTry AI</span>
+      </h1>
+      <p class="hero-subtitle">
+        Transformez n'importe quel concept en vidéo cinématographique, animation 3D ou clip ultra-réaliste en un clic.
+      </p>
+      
+      <div class="hero-cta-group">
+        <button type="button" class="btn btn-primary btn-hero-cta" id="btn-hero-start">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+          </span>
+          <span>Commencer maintenant</span>
+          <span class="arrow-right">&rarr;</span>
+        </button>
+        <span class="hero-subtext">Gratuit • Sans carte bancaire • Rendu instantané</span>
+      </div>
+    </section>
+
+    <!-- Galerie de démonstration et motion design / grille de générations -->
+    <section class="showcase-section" aria-label="Galerie de démonstrations VidTry">
+      <div class="showcase-header">
+        <h2>Créations récentes de la communauté</h2>
+        <p>Généré par les utilisateurs en moins de 30 secondes</p>
+      </div>
+
+      <div class="showcase-grid">
+        <article class="showcase-card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="Animation Abstrait 3D" loading="lazy" />
+            <div class="card-badge">Animation 3D</div>
+          </div>
+          <div class="card-footer">
+            <h3>Néon Cyberpunk Liquide</h3>
+            <span>Prompt: Cinematic neon fluid motion...</span>
+          </div>
+        </article>
+
+        <article class="showcase-card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=800&q=80" alt="Génération Cinématique IA" loading="lazy" />
+            <div class="card-badge">Cinématique 4K</div>
+          </div>
+          <div class="card-footer">
+            <h3>Odyssée Cosmique Stellaire</h3>
+            <span>Prompt: Deep space glowing nebula 8k...</span>
+          </div>
+        </article>
+
+        <article class="showcase-card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&w=800&q=80" alt="Motion Design Réfracté" loading="lazy" />
+            <div class="card-badge">Motion Design</div>
+          </div>
+          <div class="card-footer">
+            <h3>Cristal Holographique Actif</h3>
+            <span>Prompt: Abstract refracted light glass...</span>
+          </div>
+        </article>
+
+        <article class="showcase-card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=800&q=80" alt="Réalité Virtuelle Abstraite" loading="lazy" />
+            <div class="card-badge">VR &amp; Studio</div>
+          </div>
+          <div class="card-footer">
+            <h3>Vortex Quantique Lumineux</h3>
+            <span>Prompt: High speed glowing vortex stream...</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <p>&copy; 2026 VidTry AI. Tous droits réservés.</p>
+    </footer>
+  </div>
+
   <!-- VUE 1 : CONNEXION / CRÉATION DE COMPTE VIDTRY -->
-  <main id="auth-view" class="view view-active" aria-label="Authentification VidTry">
+  <main id="auth-view" class="view view-auth" aria-label="Authentification VidTry" hidden>
     <div class="auth-shell">
+      <!-- Bouton Retour à l'accueil -->
+      <button type="button" class="back-home-btn" id="btn-back-landing">
+        &larr; Retour à la présentation
+      </button>
+
       <!-- Marque VidTry -->
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
@@ -37,13 +142,13 @@
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
           <path d="M9 12l2 2 4-4"></path>
         </svg>
-        <span>100% GRATUIT &bull; UNIVERSEL &bull; SANS PUB INTRUSIVE</span>
+        <span>100% GRATUIT &bull; STUDIO IA &bull; SANS PUB INTRUSIVE</span>
       </div>
 
       <section class="auth-card" aria-labelledby="auth-title">
         <header class="auth-header">
           <h1 id="auth-title">Connectez-vous à <span class="gradient-text">VidTry</span></h1>
-          <p id="auth-subtitle">Accédez à vos téléchargements HD &amp; MP3 et à votre historique personnel.</p>
+          <p id="auth-subtitle">Accédez à votre studio de génération vidéo IA et à vos créations.</p>
         </header>
 
         <!-- Connexion sociale (OAuth) -->
@@ -216,37 +321,9 @@
             <button type="button" class="link-btn" id="switch-mode-btn">Créer un compte</button>
           </p>
         </footer>
-
-        <!-- Bandeau plateformes compatibles -->
-        <div class="platforms-strip" aria-label="Sources supportées par VidTry">
-          <span class="platform-chip">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="#ff2d2d" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-            YouTube
-          </span>
-          <span class="platform-chip">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="#ffffff" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9a6.33 6.33 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.3 6.34 6.34 0 0 0 9.49 21.6a6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
-            TikTok
-          </span>
-          <span class="platform-chip">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#ff3d81" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="#ff3d81"/></svg>
-            Instagram
-          </span>
-          <span class="platform-chip">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="#3b82f6" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
-            Facebook
-          </span>
-          <span class="platform-chip">
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="#e5e7eb" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            Twitter / X
-          </span>
-          <span class="platform-chip platform-all">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
-            + Tous Sites Web
-          </span>
-        </div>
       </section>
 
-      <p class="demo-note">Mode démonstration front-end — OAuth, réinitialisation et sessions simulés localement.</p>
+      <p class="demo-note">Mode démonstration front-end — Studio vidéo IA &amp; OAuth simulés.</p>
     </div>
   </main>
 
@@ -292,7 +369,7 @@
       </div>
       <div class="loading-text-group">
         <h2 id="loading-title">Nous préparons votre session</h2>
-        <p id="loading-subtitle">Initialisation de votre espace VidTry...</p>
+        <p id="loading-subtitle">Initialisation de votre studio VidTry AI...</p>
       </div>
       <div class="loading-progress-track">
         <div class="loading-progress-bar" id="loading-progress-bar"></div>
@@ -326,28 +403,28 @@
       <div class="user-profile-card">
         <div class="user-avatar" id="user-avatar-initials" aria-hidden="true">VT</div>
         <div class="user-info">
-          <h2 id="user-display-name">Utilisateur VidTry</h2>
+          <h2 id="user-display-name">Créateur VidTry</h2>
           <p id="user-display-email">session@vidtry.io</p>
         </div>
         <div class="user-badge">
-          <span class="status-dot" aria-hidden="true"></span> CONNECTÉ
+          <span class="status-dot" aria-hidden="true"></span> STUDIO ACTIF
         </div>
       </div>
 
       <div class="dashboard-stats">
         <div class="stat-pill">
-          <span class="stat-label">Téléchargements HD</span>
-          <span class="stat-value">Illimités</span>
+          <span class="stat-label">Générations IA</span>
+          <span class="stat-value">Illimitées 4K</span>
         </div>
         <div class="stat-pill">
-          <span class="stat-label">Méthode</span>
-          <span class="stat-value" id="user-auth-method">E-mail</span>
+          <span class="stat-label">Connexion</span>
+          <span class="stat-value" id="user-auth-method">Studio AI</span>
         </div>
       </div>
     </div>
 
-    <button type="button" class="logout-ghost" id="btn-logout" aria-label="Se déconnecter et revenir à la connexion">
-      Déconnexion
+    <button type="button" class="logout-ghost" id="btn-logout" aria-label="Se déconnecter et revenir à l'accueil">
+      Déconnexion &amp; Accueil
     </button>
   </section>
 
