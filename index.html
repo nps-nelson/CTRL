@@ -222,6 +222,27 @@
     </div>
   </main>
 
+  <!-- MODAL / ÉCRAN DE CHARGEMENT ANIMÉ (Création de compte / Connexion) -->
+  <div id="loading-overlay" class="loading-overlay" aria-hidden="true" hidden>
+    <div class="loading-card" role="status" aria-live="polite">
+      <div class="loading-icon-box" aria-hidden="true">
+        <div class="loading-ring"></div>
+        <div class="loading-inner-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </div>
+      </div>
+      <div class="loading-text-group">
+        <h2 id="loading-title">Nous créons votre compte</h2>
+        <p id="loading-subtitle">Préparation de votre espace VidTry...</p>
+      </div>
+      <div class="loading-progress-track">
+        <div class="loading-progress-bar" id="loading-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- VUE 2 : JUSTE UN GROS OKAY ANIMÉ (PALETTE VIDTRY) -->
   <section id="okay-view" class="view view-okay" aria-label="Confirmation" hidden>
     <canvas id="burst-canvas" aria-hidden="true"></canvas>

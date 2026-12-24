@@ -31,6 +31,12 @@
   const btnLogout = document.getElementById('btn-logout');
   const burstCanvas = document.getElementById('burst-canvas');
 
+  // Éléments du modal de chargement animé
+  const loadingOverlay = document.getElementById('loading-overlay');
+  const loadingTitle = document.getElementById('loading-title');
+  const loadingSubtitle = document.getElementById('loading-subtitle');
+  const loadingProgressBar = document.getElementById('loading-progress-bar');
+
   let mode = 'login';
   let busy = false;
   let particleRaf = null;
@@ -79,8 +85,44 @@
     try {
       localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
     } catch {
-      // Stockage indisponible (navigation privée stricte)
+      // Stockage indisponible
     }
+  }
+
+  /* ---------------- Animation de chargement séquentielle ---------------- */
+  async function runAuthLoadingSequence(type, customTitle, onFinished) {
+    loadingOverlay.hidden = false;
+    loadingOverlay.classList.add('is-active');
+    loadingOverlay.setAttribute('aria-hidden', 'false');
+
+    if (type === 'signup') {
+      loadingTitle.textContent = 'Nous créons votre compte';
+    } else if (type === 'login') {
+      loadingTitle.textContent = 'Connexion en cours';
+    } else {
+      loadingTitle.textContent = customTitle || 'Connexion sécurisée';
+    }
+
+    const steps = [
+      { progress: 20, subtitle: 'Initialisation de la session VidTry...' },
+      { progress: 55, subtitle: type === 'signup' ? 'Génération du profil &amp; stockage...' : 'Vérification des accès...' },
+      { progress: 85, subtitle: 'Sécurisation de la connexion...' },
+      { progress: 100, subtitle: 'Presque prêt...' }
+    ];
+
+    for (const step of steps) {
+      loadingProgressBar.style.width = `${step.progress}%`;
+      loadingSubtitle.innerHTML = step.subtitle;
+      await new Promise((r) => setTimeout(r, 380));
+    }
+
+    await new Promise((r) => setTimeout(r, 220));
+
+    loadingOverlay.classList.remove('is-active');
+    loadingOverlay.setAttribute('aria-hidden', 'true');
+    loadingOverlay.hidden = true;
+
+    if (onFinished) onFinished();
   }
 
   /* ---------------- Bascule Connexion / Inscription ---------------- */
@@ -120,18 +162,23 @@
     }
 
     const nextSwitchBtn = document.getElementById('switch-mode-btn');
-    nextSwitchBtn.addEventListener('click', () => {
-      setMode(mode === 'login' ? 'signup' : 'login');
-    });
+    if (nextSwitchBtn) {
+      nextSwitchBtn.addEventListener('click', () => {
+        setMode(mode === 'login' ? 'signup' : 'login');
+      });
+    }
 
     setFeedback('');
   }
 
   tabLogin.addEventListener('click', () => setMode('login'));
   tabSignup.addEventListener('click', () => setMode('signup'));
-  document.getElementById('switch-mode-btn').addEventListener('click', () => {
-    setMode(mode === 'login' ? 'signup' : 'login');
-  });
+  const initialSwitchBtn = document.getElementById('switch-mode-btn');
+  if (initialSwitchBtn) {
+    initialSwitchBtn.addEventListener('click', () => {
+      setMode(mode === 'login' ? 'signup' : 'login');
+    });
+  }
 
   /* ---------------- Affichage mot de passe ---------------- */
   togglePasswordBtn.addEventListener('click', () => {
@@ -197,7 +244,7 @@
     authView.hidden = true;
     okayView.hidden = false;
     okayView.classList.remove('animate');
-    void okayView.offsetWidth; // Force reflow pour rejouer l'animation à chaque connexion
+    void okayView.offsetWidth; // Force reflow
     okayView.classList.add('animate');
     document.title = 'OKAY — VidTry';
 
@@ -308,10 +355,10 @@
     setFeedback('');
     setLoading(button, true);
 
-    await new Promise((resolve) => setTimeout(resolve, 680));
-
-    button.classList.remove('is-loading');
-    showOkayView({ provider, at: Date.now() });
+    await runAuthLoadingSequence('oauth', `Connexion via ${provider}`, () => {
+      button.classList.remove('is-loading');
+      showOkayView({ provider, at: Date.now() });
+    });
   }
 
   btnGoogle.addEventListener('click', () => handleOAuth(btnGoogle));
@@ -354,8 +401,6 @@
     setFeedback('');
     setLoading(submitBtn, true);
 
-    await new Promise((resolve) => setTimeout(resolve, 520));
-
     const users = readUsers();
     const hashed = await hashPassword(password);
 
@@ -369,8 +414,11 @@
 
       users.push({ name, email, hash: hashed, createdAt: Date.now() });
       writeUsers(users);
-      submitBtn.classList.remove('is-loading');
-      showOkayView({ provider: 'email-signup', email, at: Date.now() });
+
+      await runAuthLoadingSequence('signup', null, () => {
+        submitBtn.classList.remove('is-loading');
+        showOkayView({ provider: 'email-signup', email, at: Date.now() });
+      });
       return;
     }
 
@@ -388,11 +436,13 @@
       return;
     }
 
-    submitBtn.classList.remove('is-loading');
-    showOkayView({ provider: 'email-login', email, at: Date.now() });
+    await runAuthLoadingSequence('login', null, () => {
+      submitBtn.classList.remove('is-loading');
+      showOkayView({ provider: 'email-login', email, at: Date.now() });
+    });
   });
 
-  /* ---------------- Restauration de session (rafraîchissement) ---------------- */
+  /* ---------------- Restauration de session ---------------- */
   try {
     const saved = sessionStorage.getItem(STORAGE_SESSION_KEY);
     if (saved) {
