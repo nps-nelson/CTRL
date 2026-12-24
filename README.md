@@ -1,20 +1,21 @@
-# VidTry — Téléchargeur de Vidéos & Audio HD/4K (CTRL)
+# VidTry — Studio Vidéo IA & Portail de connexion (CTRL)
 
-Plateforme web de téléchargement universel de vidéos et d'audios (YouTube, TikTok, Instagram, Facebook, etc.) avec interface ultra-rapide et portail d'authentification professionnel, en HTML / CSS / JS pur sans étape de build.
+Page d'accueil vitrine avec animations **motion design** et portail d'authentification moderne adaptés à l'identité visuelle de **VidTry**, en HTML / CSS / JS pur sans étape de build.
 
-## Parcours utilisateur & Fonctionnalités
+## Parcours utilisateur
 
-1. **Page d'accueil & Téléchargeur (`#landing-view`)** :
-   - Barre de collage de lien vidéo interactive avec sélection instantanée des formats (MP4 4K, 1080p, MP3 320kbps).
-   - Fond ambiant animé (orbes lumineuses flottantes).
-   - Vitrine des plateformes compatibles (YouTube, TikTok, Instagram, Audio MP3).
-   - Boutons de connexion et d'accès au compte.
-2. **Page de connexion / Inscription (`#auth-view`)** :
-   - Connexion via Google ou GitHub (OAuth simulé).
-   - Formulaire e-mail avec validation en direct, jauge de robustesse du mot de passe et modale *Mot de passe oublié*.
-3. **Espace utilisateur & Téléchargement (`#okay-view`)** :
-   - Séquence de chargement animée et animation **`OKAY`** avec particules.
-   - Carte de profil et mode Turbo actif.
+1. **Page d'accueil (`#landing-view`)** :
+   - Fond ambiant animé (orbes lumineuses flottantes prune, cramoisi, corail et or).
+   - Titre cinématique avec effet *shimmer* dégradé et badge pulsant.
+   - **Galerie de démonstrations** (4 créations visuelles animées avec effet Ken Burns continu, lévitation fluide, tilt 3D au survol et fallback visuel procédural sur canvas en cas d'image inaccessible).
+   - Boutons **`Start New →`** (en-tête) et **`Commencer maintenant →`** (avec reflet lumineux animé) qui ouvrent directement la page de connexion.
+2. **Page de connexion (`#auth-view`)** :
+   - Lien *← Retour à la présentation*.
+   - Boutons **Google** et **GitHub** (OAuth simulé en mode démonstration front-end).
+   - Formulaire e-mail avec onglets animés *Se connecter* / *Créer un compte*, validation en direct, jauge de robustesse et critères du mot de passe, *Se souvenir de moi*, et modale *Mot de passe oublié*.
+3. **Écran de chargement & Espace utilisateur (`#okay-view`)** :
+   - Séquence de chargement avec barre de progression dynamique.
+   - Animation **`OKAY`** + particules + carte de profil utilisateur et bouton *Déconnexion & Accueil*.
 
 ## Mise en ligne
 

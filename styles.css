@@ -152,7 +152,7 @@ body {
 }
 
 /* ===================================================
-   VUE 0 : PAGE D'ACCUEIL TÉLÉCHARGEUR & MOTION DESIGN
+   VUE 0 : PAGE D'ACCUEIL STUDIO IA & MOTION DESIGN
    =================================================== */
 .view-landing {
   display: flex;
@@ -180,12 +180,6 @@ body {
   animation: fadeSlideDown 0.6s var(--ease-out) both;
 }
 
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
 @keyframes fadeSlideDown {
   from {
     opacity: 0;
@@ -208,8 +202,6 @@ body {
   font-weight: 700;
   border-radius: 999px;
   backdrop-filter: blur(12px);
-  cursor: pointer;
-  transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
 }
 
 .btn-secondary:hover:not(:disabled) {
@@ -219,7 +211,7 @@ body {
   box-shadow: 0 10px 26px -10px rgba(255, 42, 95, 0.55);
 }
 
-/* Section Hero cinématique & Téléchargeur */
+/* Section Hero cinématique */
 .hero-section {
   width: 100%;
   max-width: 860px;
@@ -274,166 +266,70 @@ body {
 
 .hero-subtitle {
   margin: 0;
-  max-width: 650px;
+  max-width: 620px;
   font-size: clamp(1rem, 2.2vw, 1.18rem);
   line-height: 1.62;
   color: var(--text-muted);
   animation: fadeSlideUp 0.75s var(--ease-out) 0.22s both;
 }
 
-/* Boîte de collage de lien vidéo hero */
-.download-box-hero {
-  width: 100%;
-  max-width: 720px;
-  background: rgba(18, 19, 27, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  padding: 14px;
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+.hero-cta-group {
+  margin-top: 8px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 12px;
   animation: fadeSlideUp 0.8s var(--ease-out) 0.3s both;
 }
 
-.download-input-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(11, 12, 18, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  padding: 6px 6px 6px 14px;
-}
-
-.link-icon {
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.download-input-wrapper input {
-  flex: 1;
-  background: transparent;
-  border: 0;
-  color: #fff;
-  font: inherit;
-  font-size: 0.95rem;
-  outline: none;
-}
-
-.download-input-wrapper input::placeholder {
-  color: var(--text-subtle);
-}
-
-.btn-dl-submit {
+.btn-hero-cta {
   width: auto;
-  height: 44px;
-  padding: 0 22px;
-  border-radius: 10px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
+  min-width: 270px;
+  height: 56px;
+  padding: 0 30px;
+  margin-top: 0;
+  border-radius: 999px;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  box-shadow:
+    0 18px 42px -10px rgba(255, 36, 92, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.14) inset;
 }
 
-.download-options-hint {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  padding: 0 4px;
+/* Reflet lumineux animé sur le bouton principal */
+.btn-hero-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: skewX(-24deg);
+  animation: buttonSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
-.format-badge {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 3px 9px;
-  border-radius: 6px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #fff;
+@keyframes buttonSweep {
+  0%, 60% { left: -120%; }
+  100% { left: 160%; }
 }
 
-.dl-result-card {
-  max-width: 480px;
-  gap: 18px;
+.btn-hero-cta:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 24px 54px -10px rgba(255, 42, 95, 0.88),
+    0 0 0 1px rgba(255, 255, 255, 0.28) inset;
 }
 
-.dl-preview-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+.btn-hero-cta .arrow-right {
+  display: inline-block;
+  transition: transform 0.22s var(--ease-out);
 }
 
-.dl-video-thumb {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background: var(--vt-grad-btn);
-  display: grid;
-  place-items: center;
-  color: #fff;
-  flex-shrink: 0;
-}
-
-.dl-preview-header h3 {
-  margin: 0 0 2px;
-  font-size: 1.05rem;
-  color: #fff;
-}
-
-.dl-preview-header p {
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.dl-formats-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.format-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-}
-
-.format-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  text-align: left;
-}
-
-.format-info strong {
-  font-size: 0.88rem;
-  color: #fff;
-}
-
-.format-info span {
-  font-size: 0.74rem;
-  color: var(--text-subtle);
-}
-
-.btn-sm {
-  height: 36px;
-  padding: 0 14px;
-  font-size: 0.82rem;
-  border-radius: 8px;
-  text-decoration: none;
+.btn-hero-cta:hover .arrow-right {
+  transform: translateX(5px);
 }
 
 .hero-subtext {
@@ -442,7 +338,7 @@ body {
   font-weight: 500;
 }
 
-/* Galerie de démonstration & plateformes */
+/* Galerie de démonstration & motion design */
 .showcase-section {
   width: 100%;
   max-width: 1200px;
@@ -543,6 +439,13 @@ body {
   100% { transform: scale(1.08) translate(-1.5%, -1%); }
 }
 
+.showcase-card:hover .card-media img {
+  animation-play-state: paused;
+  transform: scale(1.12);
+  filter: saturate(1.16) brightness(1.06);
+}
+
+/* Vignette sombre sur les médias */
 .card-media::after {
   content: "";
   position: absolute;
@@ -1765,25 +1668,9 @@ form {
     margin: 36px auto 38px;
   }
 
-  .download-box-hero {
-    padding: 10px;
-  }
-
-  .download-input-wrapper {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 10px;
-    gap: 10px;
-  }
-
-  .download-input-wrapper input {
-    height: 40px;
-    padding: 0;
-  }
-
-  .btn-dl-submit {
+  .btn-hero-cta {
     width: 100%;
-    justify-content: center;
+    min-width: 0;
   }
 }
 
