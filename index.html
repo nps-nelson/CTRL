@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0911" />
-  <meta name="description" content="VidTry — Générateur vidéo IA et portail de connexion sécurisé." />
-  <title>VidTry — Générateur Vidéo IA &amp; Studio</title>
+  <meta name="description" content="VidTry — Téléchargez instantanément vos vidéos et audios préférés en HD, 4K et MP3 sans publicité." />
+  <title>VidTry — Téléchargeur de Vidéos &amp; Audio HD/4K</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,103 +18,173 @@
     <div class="glow glow-3"></div>
   </div>
 
-  <!-- VUE 0 : PAGE D'ACCUEIL / STUDIO IA (DÉMONSTRATION & MOTION DESIGN) -->
-  <div id="landing-view" class="view view-landing view-active" aria-label="Présentation VidTry IA">
+  <!-- VUE 0 : PAGE D'ACCUEIL / TÉLÉCHARGEUR DE VIDÉOS -->
+  <div id="landing-view" class="view view-landing view-active" aria-label="Présentation VidTry Downloader">
     <header class="landing-header">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-            <polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none"></polygon>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
         </div>
         <span class="brand-name">Vid<span class="gradient-text">Try</span></span>
       </div>
-      <button type="button" class="btn btn-secondary btn-header-start" id="btn-header-start">
-        Start New &rarr;
-      </button>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary" id="btn-header-login">
+          Se connecter
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-header-start">
+          Mon Compte &rarr;
+        </button>
+      </div>
     </header>
 
     <section class="hero-section">
       <div class="hero-badge" aria-hidden="true">
-        <span class="sparkle-icon">✨</span> Nouvelle Génération Vidéo IA 2026
+        <span class="sparkle-icon">⚡</span> Téléchargeur Universel Ultra-Rapide 2026
       </div>
       <h1 class="hero-title">
-        Donnez vie à vos idées avec <span class="gradient-text">VidTry AI</span>
+        Téléchargez vos vidéos en <span class="gradient-text">1 clic</span>
       </h1>
       <p class="hero-subtitle">
-        Transformez n'importe quel concept en vidéo cinématographique, animation 3D ou clip ultra-réaliste en un clic.
+        Enregistrez instantanément des vidéos et audios depuis YouTube, TikTok, Instagram, Facebook et des milliers de plateformes en HD, 4K et MP3 sans publicité.
       </p>
-      
-      <div class="hero-cta-group">
-        <button type="button" class="btn btn-primary btn-hero-cta" id="btn-hero-start">
-          <span class="btn-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none">
-              <polygon points="5 3 19 12 5 21 5 3"/>
+
+      <!-- Zone de collage de lien de téléchargement -->
+      <div class="download-box-hero" id="download-box-hero">
+        <div class="download-input-wrapper">
+          <svg class="link-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <input 
+            type="url" 
+            id="hero-video-url" 
+            placeholder="Collez le lien de la vidéo ici (ex: https://youtube.com/watch?v=...)" 
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" class="btn btn-primary btn-dl-submit" id="btn-analyze-video">
+            <span>Télécharger</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
-          </span>
-          <span>Commencer maintenant</span>
-          <span class="arrow-right">&rarr;</span>
-        </button>
-        <span class="hero-subtext">Gratuit • Sans carte bancaire • Rendu instantané</span>
+          </button>
+        </div>
+        <div class="download-options-hint">
+          <span>Formats supportés :</span>
+          <span class="format-badge">MP4 (4K / 1080p)</span>
+          <span class="format-badge">MP3 (320kbps)</span>
+          <span class="format-badge">WEBM</span>
+          <span class="format-badge">MOV</span>
+        </div>
       </div>
+      
+      <div class="hero-subtext">Gratuit • Sans inscription obligatoire • Vitesse maximale</div>
     </section>
 
-    <!-- Galerie de démonstration et motion design / grille de générations -->
-    <section class="showcase-section" aria-label="Galerie de démonstrations VidTry">
+    <!-- Modal / Zone de résultat du téléchargement simulé -->
+    <div id="download-result-modal" class="modal-overlay" hidden>
+      <div class="modal-card dl-result-card" role="dialog" aria-labelledby="dl-result-title">
+        <div class="dl-preview-header">
+          <div class="dl-video-thumb">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <div>
+            <h3 id="dl-result-title">Vidéo prête au téléchargement</h3>
+            <p id="dl-result-url-text">Source analysée avec succès</p>
+          </div>
+        </div>
+        
+        <div class="dl-formats-list">
+          <div class="format-row">
+            <div class="format-info">
+              <strong>MP4 • Vidéo HD 1080p</strong>
+              <span>Taille estimée : ~45 Mo • Sans filigrane</span>
+            </div>
+            <a href="#" class="btn btn-primary btn-sm dl-trigger-btn" download>Télécharger MP4</a>
+          </div>
+          <div class="format-row">
+            <div class="format-info">
+              <strong>MP4 • Vidéo 4K Ultra HD</strong>
+              <span>Taille estimée : ~180 Mo • Qualité maximale</span>
+            </div>
+            <a href="#" class="btn btn-primary btn-sm dl-trigger-btn" download>Télécharger 4K</a>
+          </div>
+          <div class="format-row">
+            <div class="format-info">
+              <strong>MP3 • Audio Haute Qualité</strong>
+              <span>Taille estimée : ~8 Mo • 320 kbps</span>
+            </div>
+            <a href="#" class="btn btn-secondary btn-sm dl-trigger-btn" download>Télécharger MP3</a>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-oauth" id="dl-modal-close">Fermer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Galerie des plateformes supportées -->
+    <section class="showcase-section" aria-label="Plateformes supportées par VidTry">
       <div class="showcase-header">
-        <h2>Créations récentes de la communauté</h2>
-        <p>Généré par les utilisateurs en moins de 30 secondes</p>
+        <h2>Plateformes et formats compatibles</h2>
+        <p>Téléchargez depuis vos sites préférés en quelques secondes</p>
       </div>
 
       <div class="showcase-grid">
         <article class="showcase-card">
           <div class="card-media">
-            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="Animation Abstrait 3D" loading="lazy" />
-            <div class="card-badge">Animation 3D</div>
+            <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=800&q=80" alt="YouTube Downloader" loading="lazy" />
+            <div class="card-badge">YouTube</div>
           </div>
           <div class="card-footer">
-            <h3>Néon Cyberpunk Liquide</h3>
-            <span>Prompt: Cinematic neon fluid motion...</span>
+            <h3>Vidéos, Shorts &amp; Playlists</h3>
+            <span>Téléchargement 4K 60fps &amp; MP3</span>
           </div>
         </article>
 
         <article class="showcase-card">
           <div class="card-media">
-            <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=800&q=80" alt="Génération Cinématique IA" loading="lazy" />
-            <div class="card-badge">Cinématique 4K</div>
+            <img src="https://images.unsplash.com/photo-1611605698335-8b1569810432?auto=format&fit=crop&w=800&q=80" alt="TikTok Downloader" loading="lazy" />
+            <div class="card-badge">TikTok</div>
           </div>
           <div class="card-footer">
-            <h3>Odyssée Cosmique Stellaire</h3>
-            <span>Prompt: Deep space glowing nebula 8k...</span>
+            <h3>Vidéos sans Filigrane</h3>
+            <span>Sauvegarde instantanée HD</span>
           </div>
         </article>
 
         <article class="showcase-card">
           <div class="card-media">
-            <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&w=800&q=80" alt="Motion Design Réfracté" loading="lazy" />
-            <div class="card-badge">Motion Design</div>
+            <img src="https://images.unsplash.com/photo-1611262588024-d12430b989db?auto=format&fit=crop&w=800&q=80" alt="Instagram Downloader" loading="lazy" />
+            <div class="card-badge">Instagram</div>
           </div>
           <div class="card-footer">
-            <h3>Cristal Holographique Actif</h3>
-            <span>Prompt: Abstract refracted light glass...</span>
+            <h3>Reels, Stories &amp; Posts</h3>
+            <span>Extraction rapide &amp; propre</span>
           </div>
         </article>
 
         <article class="showcase-card">
           <div class="card-media">
-            <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=800&q=80" alt="Réalité Virtuelle Abstraite" loading="lazy" />
-            <div class="card-badge">VR &amp; Studio</div>
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Audio & Podcasts" loading="lazy" />
+            <div class="card-badge">Audio MP3</div>
           </div>
           <div class="card-footer">
-            <h3>Vortex Quantique Lumineux</h3>
-            <span>Prompt: High speed glowing vortex stream...</span>
+            <h3>SoundCloud &amp; Podcasts</h3>
+            <span>Conversion audio 320 kbps</span>
           </div>
         </article>
       </div>
     </section>
 
     <footer class="landing-footer">
-      <p>&copy; 2026 VidTry AI. Tous droits réservés.</p>
+      <p>&copy; 2026 VidTry Downloader. Tous droits réservés.</p>
     </footer>
   </div>
 
@@ -123,14 +193,16 @@
     <div class="auth-shell">
       <!-- Bouton Retour à l'accueil -->
       <button type="button" class="back-home-btn" id="btn-back-landing">
-        &larr; Retour à la présentation
+        &larr; Retour au téléchargeur
       </button>
 
       <!-- Marque VidTry -->
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-            <polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none"></polygon>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
         </div>
         <span class="brand-name">Vid<span class="gradient-text">Try</span></span>
@@ -142,13 +214,13 @@
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
           <path d="M9 12l2 2 4-4"></path>
         </svg>
-        <span>100% GRATUIT &bull; STUDIO IA &bull; SANS PUB INTRUSIVE</span>
+        <span>COMPTE PRO &bull; TÉLÉCHARGEMENTS ILLIMITÉS &bull; SANS PUB</span>
       </div>
 
       <section class="auth-card" aria-labelledby="auth-title">
         <header class="auth-header">
           <h1 id="auth-title">Connectez-vous à <span class="gradient-text">VidTry</span></h1>
-          <p id="auth-subtitle">Accédez à votre studio de génération vidéo IA et à vos créations.</p>
+          <p id="auth-subtitle">Accédez à votre historique de téléchargement et au mode Turbo.</p>
         </header>
 
         <!-- Connexion sociale (OAuth) -->
@@ -323,7 +395,7 @@
         </footer>
       </section>
 
-      <p class="demo-note">Mode démonstration front-end — Studio vidéo IA &amp; OAuth simulés.</p>
+      <p class="demo-note">Mode démonstration front-end — Téléchargeur vidéo &amp; OAuth simulés.</p>
     </div>
   </main>
 
@@ -363,13 +435,15 @@
         <div class="loading-ring"></div>
         <div class="loading-inner-icon">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"></polygon>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
         </div>
       </div>
       <div class="loading-text-group">
-        <h2 id="loading-title">Nous préparons votre session</h2>
-        <p id="loading-subtitle">Initialisation de votre studio VidTry AI...</p>
+        <h2 id="loading-title">Analyse du lien vidéo</h2>
+        <p id="loading-subtitle">Extraction des flux vidéo et audio HD...</p>
       </div>
       <div class="loading-progress-track">
         <div class="loading-progress-bar" id="loading-progress-bar"></div>
@@ -403,22 +477,22 @@
       <div class="user-profile-card">
         <div class="user-avatar" id="user-avatar-initials" aria-hidden="true">VT</div>
         <div class="user-info">
-          <h2 id="user-display-name">Créateur VidTry</h2>
+          <h2 id="user-display-name">Membre VidTry</h2>
           <p id="user-display-email">session@vidtry.io</p>
         </div>
         <div class="user-badge">
-          <span class="status-dot" aria-hidden="true"></span> STUDIO ACTIF
+          <span class="status-dot" aria-hidden="true"></span> MODE TURBO ACTIF
         </div>
       </div>
 
       <div class="dashboard-stats">
         <div class="stat-pill">
-          <span class="stat-label">Générations IA</span>
-          <span class="stat-value">Illimitées 4K</span>
+          <span class="stat-label">Téléchargements</span>
+          <span class="stat-value">Illimités HD/4K</span>
         </div>
         <div class="stat-pill">
-          <span class="stat-label">Connexion</span>
-          <span class="stat-value" id="user-auth-method">Studio AI</span>
+          <span class="stat-label">Compte</span>
+          <span class="stat-value" id="user-auth-method">Vérifié</span>
         </div>
       </div>
     </div>
