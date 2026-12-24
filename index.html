@@ -31,9 +31,9 @@
         <span class="brand-name">Vid<span class="gradient-text">Try</span></span>
       </div>
 
-      <!-- Badge style VidTry -->
+      <!-- Badge de confiance professionnel -->
       <div class="trust-pill" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
           <path d="M9 12l2 2 4-4"></path>
         </svg>
@@ -43,7 +43,7 @@
       <section class="auth-card" aria-labelledby="auth-title">
         <header class="auth-header">
           <h1 id="auth-title">Connectez-vous à <span class="gradient-text">VidTry</span></h1>
-          <p id="auth-subtitle">Accédez à vos téléchargements HD &amp; MP3 et à votre historique.</p>
+          <p id="auth-subtitle">Accédez à vos téléchargements HD &amp; MP3 et à votre historique personnel.</p>
         </header>
 
         <!-- Connexion sociale (OAuth) -->
@@ -105,30 +105,39 @@
         <form id="auth-form" novalidate>
           <div class="field-group field-collapsible" id="field-name-wrap" aria-hidden="true">
             <label for="input-name">Nom complet</label>
-            <input
-              type="text"
-              id="input-name"
-              name="name"
-              placeholder="Ex. Nelson Pataule"
-              autocomplete="name"
-              tabindex="-1"
-            />
+            <div class="input-with-icon">
+              <input
+                type="text"
+                id="input-name"
+                name="name"
+                placeholder="Ex. Nelson Pataule"
+                autocomplete="name"
+                tabindex="-1"
+              />
+              <svg class="field-status-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
           </div>
 
           <div class="field-group">
             <label for="input-email">Adresse e-mail</label>
-            <input
-              type="email"
-              id="input-email"
-              name="email"
-              placeholder="vous@exemple.com"
-              autocomplete="email"
-              required
-            />
+            <div class="input-with-icon">
+              <input
+                type="email"
+                id="input-email"
+                name="email"
+                placeholder="vous@exemple.com"
+                autocomplete="email"
+                required
+              />
+              <svg class="field-status-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
           </div>
 
           <div class="field-group">
-            <label for="input-password">Mot de passe</label>
+            <div class="label-row">
+              <label for="input-password">Mot de passe</label>
+              <button type="button" class="forgot-link" id="btn-forgot-trigger">Mot de passe oublié ?</button>
+            </div>
             <div class="password-wrap">
               <input
                 type="password"
@@ -156,22 +165,41 @@
                 </svg>
               </button>
             </div>
+
+            <!-- Indicateur de force & critères détaillés -->
             <div class="strength-wrap" id="strength-wrap" hidden>
               <div class="strength-bar"><span id="strength-fill"></span></div>
               <span class="strength-text" id="strength-text"></span>
             </div>
+            <ul class="password-criteria" id="password-criteria" hidden>
+              <li id="crit-length" class="criterion">Min. 8 caractères</li>
+              <li id="crit-case" class="criterion">Majuscule &amp; minuscule</li>
+              <li id="crit-number" class="criterion">Au moins un chiffre</li>
+            </ul>
           </div>
 
           <div class="field-group field-collapsible" id="field-confirm-wrap" aria-hidden="true">
             <label for="input-confirm">Confirmer le mot de passe</label>
-            <input
-              type="password"
-              id="input-confirm"
-              name="confirm"
-              placeholder="••••••••"
-              autocomplete="new-password"
-              tabindex="-1"
-            />
+            <div class="input-with-icon">
+              <input
+                type="password"
+                id="input-confirm"
+                name="confirm"
+                placeholder="••••••••"
+                autocomplete="new-password"
+                tabindex="-1"
+              />
+              <svg class="field-status-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+
+          <!-- Option Se souvenir de moi -->
+          <div class="remember-row" id="remember-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="input-remember" checked />
+              <span class="checkbox-custom" aria-hidden="true"></span>
+              <span>Se souvenir de moi</span>
+            </label>
           </div>
 
           <p class="form-feedback" id="form-feedback" role="alert" aria-live="polite"></p>
@@ -189,7 +217,7 @@
           </p>
         </footer>
 
-        <!-- Bandeau plateformes compatibles (continuité visuelle VidTry) -->
+        <!-- Bandeau plateformes compatibles -->
         <div class="platforms-strip" aria-label="Sources supportées par VidTry">
           <span class="platform-chip">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="#ff2d2d" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
@@ -218,11 +246,40 @@
         </div>
       </section>
 
-      <p class="demo-note">Mode démonstration front-end — OAuth Google &amp; GitHub simulés localement.</p>
+      <p class="demo-note">Mode démonstration front-end — OAuth, réinitialisation et sessions simulés localement.</p>
     </div>
   </main>
 
-  <!-- MODAL / ÉCRAN DE CHARGEMENT ANIMÉ (Création de compte / Connexion) -->
+  <!-- MODAL : MOT DE PASSE OUBLIÉ -->
+  <div id="forgot-modal" class="modal-overlay" aria-hidden="true" hidden>
+    <div class="modal-card" role="dialog" aria-labelledby="forgot-title" aria-modal="true">
+      <header class="modal-header">
+        <div class="modal-icon-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <div>
+          <h2 id="forgot-title">Mot de passe oublié</h2>
+          <p>Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation.</p>
+        </div>
+      </header>
+      <form id="forgot-form" novalidate>
+        <div class="field-group">
+          <label for="forgot-email">Adresse e-mail du compte</label>
+          <input type="email" id="forgot-email" placeholder="vous@exemple.com" autocomplete="email" required />
+        </div>
+        <p class="modal-feedback" id="forgot-feedback" role="alert" aria-live="polite"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-oauth" id="forgot-cancel">Annuler</button>
+          <button type="submit" class="btn btn-primary btn-modal-submit" id="forgot-submit">Envoyer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL / ÉCRAN DE CHARGEMENT ANIMÉ -->
   <div id="loading-overlay" class="loading-overlay" aria-hidden="true" hidden>
     <div class="loading-card" role="status" aria-live="polite">
       <div class="loading-icon-box" aria-hidden="true">
@@ -234,8 +291,8 @@
         </div>
       </div>
       <div class="loading-text-group">
-        <h2 id="loading-title">Nous créons votre compte</h2>
-        <p id="loading-subtitle">Préparation de votre espace VidTry...</p>
+        <h2 id="loading-title">Nous préparons votre session</h2>
+        <p id="loading-subtitle">Initialisation de votre espace VidTry...</p>
       </div>
       <div class="loading-progress-track">
         <div class="loading-progress-bar" id="loading-progress-bar"></div>
@@ -243,13 +300,13 @@
     </div>
   </div>
 
-  <!-- VUE 2 : JUSTE UN GROS OKAY ANIMÉ (PALETTE VIDTRY) -->
-  <section id="okay-view" class="view view-okay" aria-label="Confirmation" hidden>
+  <!-- VUE 2 : ESPACE UTILISATEUR VIDTRY + OKAY ANIMÉ -->
+  <section id="okay-view" class="view view-okay" aria-label="Espace utilisateur VidTry" hidden>
     <canvas id="burst-canvas" aria-hidden="true"></canvas>
 
-    <div class="okay-stage" role="status" aria-live="polite">
+    <div class="dashboard-container" role="status" aria-live="polite">
       <div class="okay-check-ring" aria-hidden="true">
-        <svg viewBox="0 0 80 80" width="80" height="80">
+        <svg viewBox="0 0 80 80" width="70" height="70">
           <defs>
             <linearGradient id="vidtryRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#ff3b30" />
@@ -265,10 +322,32 @@
       <h1 class="okay-word" aria-label="OKAY">
         <span style="--i: 0">O</span><span style="--i: 1">K</span><span style="--i: 2">A</span><span style="--i: 3">Y</span>
       </h1>
+
+      <div class="user-profile-card">
+        <div class="user-avatar" id="user-avatar-initials" aria-hidden="true">VT</div>
+        <div class="user-info">
+          <h2 id="user-display-name">Utilisateur VidTry</h2>
+          <p id="user-display-email">session@vidtry.io</p>
+        </div>
+        <div class="user-badge">
+          <span class="status-dot" aria-hidden="true"></span> CONNECTÉ
+        </div>
+      </div>
+
+      <div class="dashboard-stats">
+        <div class="stat-pill">
+          <span class="stat-label">Téléchargements HD</span>
+          <span class="stat-value">Illimités</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Méthode</span>
+          <span class="stat-value" id="user-auth-method">E-mail</span>
+        </div>
+      </div>
     </div>
 
     <button type="button" class="logout-ghost" id="btn-logout" aria-label="Se déconnecter et revenir à la connexion">
-      Retour
+      Déconnexion
     </button>
   </section>
 
