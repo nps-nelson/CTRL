@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CTRL — Portail d'authentification sécurisé" />
+  <title>CTRL — Connexion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- VUE 1 : CONNEXION / CRÉATION DE COMPTE -->
+  <main id="auth-view" class="view view-active" aria-label="Authentification CTRL">
+    <div class="auth-shell">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+        </div>
+        <span class="brand-name">CTRL</span>
+      </div>
+
+      <section class="auth-card" aria-labelledby="auth-title">
+        <header class="auth-header">
+          <h1 id="auth-title">Bon retour</h1>
+          <p id="auth-subtitle">Connectez-vous pour accéder à votre espace CTRL.</p>
+        </header>
+
+        <!-- Connexion sociale (OAuth) -->
+        <div class="oauth-group">
+          <button type="button" class="btn btn-oauth" id="btn-google" data-provider="Google">
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29A7.18 7.18 0 0 1 4.9 12c0-.8.14-1.57.37-2.29V6.62H1.29A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+            </span>
+            <span class="btn-label">Continuer avec Google</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="btn btn-oauth" id="btn-github" data-provider="GitHub">
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" focusable="false">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+              </svg>
+            </span>
+            <span class="btn-label">Continuer avec GitHub</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="divider" role="separator">
+          <span>ou par e-mail</span>
+        </div>
+
+        <!-- Sélecteur Connexion / Inscription -->
+        <div class="mode-tabs" role="tablist" aria-label="Mode d'authentification">
+          <button
+            type="button"
+            role="tab"
+            id="tab-login"
+            class="tab active"
+            aria-selected="true"
+            aria-controls="auth-form"
+          >
+            Se connecter
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-signup"
+            class="tab"
+            aria-selected="false"
+            aria-controls="auth-form"
+          >
+            Créer un compte
+          </button>
+          <span class="tab-indicator" aria-hidden="true"></span>
+        </div>
+
+        <!-- Formulaire email -->
+        <form id="auth-form" novalidate>
+          <div class="field-group field-collapsible" id="field-name-wrap" aria-hidden="true">
+            <label for="input-name">Nom complet</label>
+            <input
+              type="text"
+              id="input-name"
+              name="name"
+              placeholder="Ex. Nelson Pataule"
+              autocomplete="name"
+              tabindex="-1"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="input-email">Adresse e-mail</label>
+            <input
+              type="email"
+              id="input-email"
+              name="email"
+              placeholder="vous@exemple.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="input-password">Mot de passe</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="input-password"
+                name="password"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                id="toggle-password"
+                aria-label="Afficher le mot de passe"
+                aria-pressed="false"
+              >
+                <svg class="icon-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="icon-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+            </div>
+            <div class="strength-wrap" id="strength-wrap" hidden>
+              <div class="strength-bar"><span id="strength-fill"></span></div>
+              <span class="strength-text" id="strength-text"></span>
+            </div>
+          </div>
+
+          <div class="field-group field-collapsible" id="field-confirm-wrap" aria-hidden="true">
+            <label for="input-confirm">Confirmer le mot de passe</label>
+            <input
+              type="password"
+              id="input-confirm"
+              name="confirm"
+              placeholder="••••••••"
+              autocomplete="new-password"
+              tabindex="-1"
+            />
+          </div>
+
+          <p class="form-feedback" id="form-feedback" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn-primary" id="btn-submit">
+            <span class="btn-label" id="submit-label">Se connecter</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <footer class="auth-footer">
+          <p id="switch-prompt">
+            Pas encore de compte ?
+            <button type="button" class="link-btn" id="switch-mode-btn">Créer un compte</button>
+          </p>
+        </footer>
+      </section>
+
+      <p class="demo-note">Mode démonstration front-end — OAuth Google &amp; GitHub simulés localement.</p>
+    </div>
+  </main>
+
+  <!-- VUE 2 : JUSTE UN GROS OKAY ANIMÉ -->
+  <section id="okay-view" class="view view-okay" aria-label="Confirmation" hidden>
+    <canvas id="burst-canvas" aria-hidden="true"></canvas>
+
+    <div class="okay-stage" role="status" aria-live="polite">
+      <div class="okay-check-ring" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="80" height="80">
+          <circle class="ring-circle" cx="40" cy="40" r="35" />
+          <path class="ring-check" d="M24 41.5 L35 52.5 L57 29.5" />
+        </svg>
+      </div>
+
+      <h1 class="okay-word" aria-label="OKAY">
+        <span style="--i: 0">O</span><span style="--i: 1">K</span><span style="--i: 2">A</span><span style="--i: 3">Y</span>
+      </h1>
+    </div>
+
+    <button type="button" class="logout-ghost" id="btn-logout" aria-label="Se déconnecter et revenir à la connexion">
+      Retour
+    </button>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
