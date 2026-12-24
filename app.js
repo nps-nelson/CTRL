@@ -4,6 +4,11 @@
   const STORAGE_USERS_KEY = 'vidtry_ctrl_users_v2';
   const STORAGE_SESSION_KEY = 'vidtry_ctrl_session_v2';
 
+  const landingView = document.getElementById('landing-view');
+  const btnHeaderStart = document.getElementById('btn-header-start');
+  const btnHeroStart = document.getElementById('btn-hero-start');
+  const btnBackLanding = document.getElementById('btn-back-landing');
+
   const authView = document.getElementById('auth-view');
   const okayView = document.getElementById('okay-view');
   const authTitle = document.getElementById('auth-title');
@@ -61,6 +66,96 @@
   let busy = false;
   let particleRaf = null;
   let forgotTimer = null;
+
+  /* ---------------- Navigation Landing <-> Connexion ---------------- */
+  function showLandingView() {
+    okayView.classList.remove('animate');
+    okayView.hidden = true;
+    authView.hidden = true;
+    if (landingView) {
+      landingView.hidden = false;
+      landingView.classList.add('view-active');
+    }
+    document.title = 'VidTry — Générateur Vidéo IA & Studio';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showAuthView() {
+    if (landingView) {
+      landingView.hidden = true;
+      landingView.classList.remove('view-active');
+    }
+    okayView.classList.remove('animate');
+    okayView.hidden = true;
+    authView.hidden = false;
+    authView.classList.add('view-active');
+    document.title = 'VidTry — Connexion';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      if (inputEmail && !inputEmail.value) inputEmail.focus();
+    }, 120);
+  }
+
+  if (btnHeaderStart) btnHeaderStart.addEventListener('click', showAuthView);
+  if (btnHeroStart) btnHeroStart.addEventListener('click', showAuthView);
+  if (btnBackLanding) btnBackLanding.addEventListener('click', showLandingView);
+
+  /* ---------------- Fallback visuel & effet 3D galerie ---------------- */
+  const fallbackPalettes = [
+    ['#ff3b30', '#ff2266', '#3b0f5c'],
+    ['#1e1b4b', '#ff2a5f', '#ffc048'],
+    ['#7e22ce', '#ff4757', '#ff8c5a'],
+    ['#0f172a', '#e11d48', '#f59e0b'],
+  ];
+
+  function createFallbackPoster(palette) {
+    const c = document.createElement('canvas');
+    c.width = 640;
+    c.height = 480;
+    const ctx = c.getContext('2d');
+    if (!ctx) return '';
+    const bg = ctx.createLinearGradient(0, 0, c.width, c.height);
+    bg.addColorStop(0, '#0b0912');
+    bg.addColorStop(0.5, palette[2]);
+    bg.addColorStop(1, '#120b1f');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    [
+      { x: 180, y: 170, r: 220, col: palette[0] },
+      { x: 480, y: 310, r: 240, col: palette[1] },
+    ].forEach((orb) => {
+      const g = ctx.createRadialGradient(orb.x, orb.y, 12, orb.x, orb.y, orb.r);
+      g.addColorStop(0, orb.col);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, c.width, c.height);
+    });
+    return c.toDataURL('image/png');
+  }
+
+  document.querySelectorAll('.showcase-card img').forEach((img, index) => {
+    img.addEventListener('error', () => {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = '1';
+      const poster = createFallbackPoster(fallbackPalettes[index % fallbackPalettes.length]);
+      if (poster) img.src = poster;
+    });
+  });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.showcase-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-10px) scale(1.02)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
 
   /* ---------------- Utilitaires ---------------- */
   function setFeedback(message, isSuccess = false) {
@@ -140,9 +235,9 @@
     }
 
     const steps = [
-      { progress: 25, subtitle: 'Initialisation de votre session VidTry...' },
-      { progress: 60, subtitle: type === 'signup' ? 'Création du profil local...' : 'Vérification des identifiants...' },
-      { progress: 88, subtitle: 'Préparation de votre espace personnel...' },
+      { progress: 25, subtitle: 'Initialisation de votre studio VidTry AI...' },
+      { progress: 60, subtitle: type === 'signup' ? 'Création du profil créateur...' : 'Vérification des identifiants...' },
+      { progress: 88, subtitle: 'Chargement du moteur de rendu 4K...' },
       { progress: 100, subtitle: 'Accès autorisé.' }
     ];
 
@@ -197,7 +292,7 @@
       updatePasswordStrength(inputPassword.value);
     } else {
       authTitle.innerHTML = 'Connectez-vous à <span class="gradient-text">VidTry</span>';
-      authSubtitle.textContent = 'Accédez à vos téléchargements HD & MP3 et à votre historique personnel.';
+      authSubtitle.textContent = 'Accédez à votre studio de génération vidéo IA et à vos créations.';
       submitLabel.textContent = 'Se connecter';
       switchPrompt.innerHTML =
         'Pas encore de compte ? <button type="button" class="link-btn" id="switch-mode-btn">Créer un compte</button>';
@@ -363,7 +458,7 @@
       }
     }
 
-    const name = sessionInfo.name || (sessionInfo.provider ? `Utilisateur ${sessionInfo.provider}` : 'Membre VidTry');
+    const name = sessionInfo.name || (sessionInfo.provider ? `Créateur ${sessionInfo.provider}` : 'Créateur VidTry');
     const email = sessionInfo.email || `${(sessionInfo.provider || 'compte').toLowerCase()}@vidtry.io`;
 
     userDisplayName.textContent = name;
@@ -382,6 +477,10 @@
       .substring(0, 2);
     userAvatarInitials.textContent = initials || 'VT';
 
+    if (landingView) {
+      landingView.hidden = true;
+      landingView.classList.remove('view-active');
+    }
     authView.hidden = true;
     okayView.hidden = false;
     okayView.classList.remove('animate');
@@ -392,7 +491,7 @@
     launchBurst();
   }
 
-  function returnToAuth() {
+  function returnToLanding() {
     if (particleRaf) {
       cancelAnimationFrame(particleRaf);
       particleRaf = null;
@@ -407,15 +506,12 @@
       // ignore
     }
 
-    okayView.classList.remove('animate');
-    okayView.hidden = true;
-    authView.hidden = false;
-    document.title = 'VidTry — Connexion';
     setBusy(false);
     setFeedback('');
+    showLandingView();
   }
 
-  btnLogout.addEventListener('click', returnToAuth);
+  btnLogout.addEventListener('click', returnToLanding);
 
   /* ---------------- Particules de célébration ---------------- */
   function launchBurst() {
